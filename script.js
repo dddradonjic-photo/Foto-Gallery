@@ -158,9 +158,25 @@ const PORTFOLIO_ITEMS = [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795864673/DSC_0281.jpg"
     ],
     vimeoUrl: ""
+  },
+  {
+    id: "fake-pain-simonida-rajcevic-2020",
+    type: "assistance",
+    title: "FAKE PAIN — Simonida Rajčević, 2020",
+    hoverText: "FAKE PAIN — Simonida Rajčević, 2020",
+    description:
+      "Created for the exhibition Fake Pain by Simonida Rajčević, one of the leading contemporary artists, in 2020. Inspired by Bruce Lee's iconic hand gesture from Enter the Dragon, the sculpture features the artist's hands. Contributed to transport, assembly, texture creation, and parts of the painting process — remaining one of my favorite projects to be a part of.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885163/8b.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885162/7b.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885049/_DSC6398.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885048/_DSC6401.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885049/_DSC6408.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885171/DSC_01521584377254887.jpg"
+    ],
+    vimeoUrl: ""
   }
 ];
-
 const PHOTO_CATEGORIES = [
   { id: "all", label: "ALL" },
   { id: "people", label: "PEOPLE" },
