@@ -733,6 +733,10 @@ function renderProjectDetail(container, project) {
         </div>
       </div>
 
+      ${Array.isArray(project.galleryImages) && project.galleryImages.length ? `
+        <div class="project-detail-mosaic" id="project-detail-mosaic"></div>
+      ` : ""}
+
       ${embedUrl ? `
         <div class="project-video-wrap">
           <iframe
@@ -743,10 +747,6 @@ function renderProjectDetail(container, project) {
             allowfullscreen
           ></iframe>
         </div>
-      ` : ""}
-
-      ${Array.isArray(project.galleryImages) && project.galleryImages.length ? `
-        <div class="project-detail-mosaic" id="project-detail-mosaic"></div>
       ` : ""}
     </section>
   `;
