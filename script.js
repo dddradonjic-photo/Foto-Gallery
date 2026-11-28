@@ -159,7 +159,7 @@ const PORTFOLIO_ITEMS = [
     ],
     vimeoUrl: ""
   },
-  {
+{
     id: "fake-pain-simonida-rajcevic-2020",
     type: "assistance",
     title: "FAKE PAIN — Simonida Rajčević, 2020",
@@ -172,7 +172,8 @@ const PORTFOLIO_ITEMS = [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885049/_DSC6398.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885048/_DSC6401.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885049/_DSC6408.jpg",
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885171/DSC_01521584377254887.jpg"
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885171/DSC_01521584377254887.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885171/IMG_20200309_112215.jpg"
     ],
     vimeoUrl: ""
   }
