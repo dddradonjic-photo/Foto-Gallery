@@ -256,14 +256,6 @@ body {
   text-transform: uppercase;
 }
 
-.title-sub {
-  font-size: 0.72em;
-  text-transform: none;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  opacity: 0.88;
-}
-
 /* Unutrašnji prikaz pojedinačnog projekta */
 .project-detail-section {
   display: flex;
