@@ -82,6 +82,24 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000038.jpg
 // PORTFOLIO PROJEKTI (type: "commissions" ili "assistance")
 const PORTFOLIO_ITEMS = [
   {
+    id: "teget-2023-2024",
+    type: "commissions",
+    title: "TEGET, 2023/2024",
+    hoverText: "TEGET — 2023/2024",
+    description:
+      "A series of large-scale interior murals created in collaboration with artist \"Yo\" for Teget Fit, a CrossFit and functional training gym in central Belgrade. Executed directly on raw concrete walls inside an industrial hall setting, the artwork was designed to complement the raw aesthetic and high-energy atmosphere of the training space. Due to the gym's daily schedule, the entire project was executed during overnight shifts.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867894/P1012588-Pano.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795871272/IMG_2750.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867901/P1012579.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867894/P1012576.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867894/WhatsApp_Image_2024-06-02_at_21.42.10.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867892/P1012590.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795866955/IMG_2751.jpg"
+    ],
+    vimeoUrl: "https://vimeo.com/manage/videos/1046161892"
+  },
+  {
     id: "life-ivona-pleskonja-2020",
     type: "assistance",
     title: "LIFE — Ivona Pleskonja, 2020",
@@ -144,7 +162,7 @@ function getVimeoEmbedUrl(vimeoUrl) {
   if (!trimmed) return "";
   if (trimmed.includes("player.vimeo.com/video/")) return trimmed;
 
-  const match = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  const match = trimmed.match(/vimeo\.com\/(?:manage\/videos\/|video\/)?(\d+)/);
   if (match && match[1]) {
     return `https://player.vimeo.com/video/${match[1]}`;
   }
