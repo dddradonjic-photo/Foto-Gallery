@@ -116,8 +116,8 @@ const PORTFOLIO_ITEMS = [
   {
     id: "victus-by-stamevski-2024",
     type: "commissions",
-    title: 'VICTUS <span class="title-sub">By Stamevski</span>, 2024',
-    hoverText: 'VICTUS <span class="title-sub">By Stamevski</span> — 2024',
+    title: "VICTUS BY STAMEVSKI, 2024",
+    hoverText: "VICTUS BY STAMEVSKI — 2024",
     description:
       "Mural commission for Victus by Stamevski, a chocolate bar brand and sponsor of Teget Fit, created in 2024 in collaboration with artist \"Yo\" within the same space and spirit. Building on the raw industrial atmosphere of the gym, the work blends bold visual energy with the brand's identity.",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795876812/IMG_2506.jpg",
