@@ -114,6 +114,21 @@ const PORTFOLIO_ITEMS = [
     vimeoUrl: "https://vimeo.com/manage/videos/1060573643"
   },
   {
+    id: "victus-by-stamevski-2024",
+    type: "commissions",
+    title: 'VICTUS <span class="title-sub">By Stamevski</span>, 2024',
+    hoverText: 'VICTUS <span class="title-sub">By Stamevski</span> — 2024',
+    description:
+      "Mural commission for Victus by Stamevski, a chocolate bar brand and sponsor of Teget Fit, created in 2024 in collaboration with artist \"Yo\" within the same space and spirit. Building on the raw industrial atmosphere of the gym, the work blends bold visual energy with the brand's identity.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795876812/IMG_2506.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795876812/IMG_2706.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795876811/IMG_2822.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795877279/c35b4e51-cc55-47f6-9acc-40046c5c2db2.jpg"
+    ],
+    vimeoUrl: ""
+  },
+  {
     id: "life-ivona-pleskonja-2020",
     type: "assistance",
     title: "LIFE — Ivona Pleskonja, 2020",
