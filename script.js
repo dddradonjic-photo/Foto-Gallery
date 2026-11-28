@@ -99,6 +99,21 @@ const PORTFOLIO_ITEMS = [
     vimeoUrl: "https://vimeo.com/manage/videos/1046161892"
   },
   {
+    id: "artboretum-2024",
+    type: "commissions",
+    title: "ARTBORETUM, 2024",
+    hoverText: "ARTBORETUM 2024",
+    description:
+      "Painted in 2024 in collaboration with Danilo Mimović and Pavle Ćurčić at the Faculty of Forestry's Arboretum in Belgrade. The piece connects visual expression with the surrounding living collection of native and exotic trees and plants within one of the city's greenest academic spaces.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873999/IMG_4645.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873997/D75_6416.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873998/77921AB8-DA4A-413D-BFF5-2AF1F3ABDE77.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873998/a4128825-ec4e-4797-aedf-52c09ea93e86.jpg"
+    ],
+    vimeoUrl: "https://vimeo.com/manage/videos/1060573643"
+  },
+  {
     id: "life-ivona-pleskonja-2020",
     type: "assistance",
     title: "LIFE — Ivona Pleskonja, 2020",
