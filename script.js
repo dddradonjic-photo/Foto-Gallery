@@ -129,6 +129,21 @@ const PORTFOLIO_ITEMS = [
     vimeoUrl: ""
   },
   {
+    id: "nike-2024",
+    type: "commissions",
+    title: "NIKE, 2024",
+    hoverText: "NIKE, 2024",
+    description:
+      "Large-scale motivational typography painted directly onto raw concrete walls for Nike, the global sportswear brand and sponsor of Teget Fit. Designed to match the raw industrial character of the gym, the bold hand-painted lettering brings high-impact energy to the training space.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795878961/IMG_2776.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795878966/IMG_2782.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795878964/IMG_1023.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1795878965/IMG_1021.jpg"
+    ],
+    vimeoUrl: ""
+  },
+  {
     id: "life-ivona-pleskonja-2020",
     type: "assistance",
     title: "LIFE — Ivona Pleskonja, 2020",
