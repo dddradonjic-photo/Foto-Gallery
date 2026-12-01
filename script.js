@@ -252,17 +252,27 @@ function getThumbUrl(originalUrl, maxWidth = 900) {
   const idx = originalUrl.indexOf(marker);
   if (idx === -1) return originalUrl;
 
-  const afterUpload = originalUrl.slice(idx + marker.length);
+  let afterUpload = originalUrl.slice(idx + marker.length);
+  if (/\.heic$/i.test(afterUpload)) {
+    afterUpload = afterUpload.replace(/\.heic$/i, ".jpg");
+  }
+
   // Ako već ima transformacije posle /upload/, ne dupliramo
   if (/^(w_|c_|f_|q_|ar_|g_)/.test(afterUpload)) {
-    return originalUrl;
+    return `${originalUrl.slice(0, idx + marker.length)}${afterUpload}`;
   }
 
   return `${originalUrl.slice(0, idx + marker.length)}w_${maxWidth},c_limit,f_auto,q_auto/${afterUpload}`;
 }
 
-// Za lightbox se uvek koristi puni originalni URL
+// Za lightbox se uvek koristi puni originalni URL (uz konverziju .heic -> .jpg za browser)
 function getFullUrl(originalUrl) {
+  if (!originalUrl || typeof originalUrl !== "string") return originalUrl;
+  if (/\.heic$/i.test(originalUrl)) {
+    return originalUrl
+      .replace("/image/upload/", "/image/upload/f_jpg/")
+      .replace(/\.heic$/i, ".jpg");
+  }
   return originalUrl;
 }
 
