@@ -220,6 +220,7 @@ const PORTFOLIO_ITEMS = [
     galleryImages: [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796143567/batajnica-novi-mural-u-batajnici-umetnost-koja-prica-pricu-o-kraju_1__01.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796143581/d6af1e0d-32e9-4ac8-86d5-55a315338908.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796149490/IMG_2977.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/f_jpg/v1796143585/IMG_9737.heic",
       "https://res.cloudinary.com/zcvep3xs/image/upload/f_jpg/v1796143590/IMG_9738.heic"
     ],
