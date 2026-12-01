@@ -201,7 +201,7 @@ const PORTFOLIO_ITEMS = [
       "Outdoor mural by muralist Marija Vidović (Marv) in the courtyard of Skadarlija Elementary School in Belgrade (2024). Merging the school wall with a painted ground labyrinth, the project transforms the schoolyard into an interactive space of color, play, and community. Assisted with scaffolding assembly and the execution of the wall painting.",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796138319/Muralistkinja-Marija-Vidovic-Marv_1.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796142707/IMG_8637.heic",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796142707/IMG_8637.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796138325/IMG_5483.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796138332/Muralistkinja-Marija-Vidovic-Marv_4.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796138317/IMG_5380.jpg",
