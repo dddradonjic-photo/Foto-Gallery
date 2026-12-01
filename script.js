@@ -159,7 +159,7 @@ const PORTFOLIO_ITEMS = [
     ],
     vimeoUrl: ""
   },
-{
+  {
     id: "fake-pain-simonida-rajcevic-2020",
     type: "assistance",
     title: "FAKE PAIN — Simonida Rajčević, 2020",
@@ -176,8 +176,24 @@ const PORTFOLIO_ITEMS = [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795885171/IMG_20200309_112215.jpg"
     ],
     vimeoUrl: ""
+  },
+  {
+    id: "claudia-comte-heatwave-and-melting-snake-2021",
+    type: "assistance",
+    title: "Claudia Comte — Heatwave and Melting Snake, 2021",
+    hoverText: "Claudia Comte 2021. Heatwave and Melting Snake",
+    description:
+      "The Dreamers, 58th October Salon - Belgrade Biennale, Belgrade, 2021, Photo: Nemanja Knezevic<br><br>Role: Wall Painting Execution<br>Part of the on-site painting team for this technically demanding mural. Working with Claudia Comte’s professional technicians and studio team was a great experience where I learned a lot about high-precision wall painting.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135476/2021_CCOMTE_The-Dreamers_Biennale-Belgrade_NK_08.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135477/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_02.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135499/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_12.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135506/20221018114952.jpg"
+    ],
+    vimeoUrl: ""
   }
 ];
+
 const PHOTO_CATEGORIES = [
   { id: "all", label: "ALL" },
   { id: "people", label: "PEOPLE" },
