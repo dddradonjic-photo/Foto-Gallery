@@ -207,6 +207,22 @@ const PORTFOLIO_ITEMS = [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796138326/167554.jpg"
     ],
     vimeoUrl: ""
+  },
+  {
+    id: "marv-kafeterija-batajnica-2026",
+    type: "assistance",
+    title: "Kafeterija Batajnica — Marija Vidović (Marv), 2026",
+    hoverText: "Marv 2026.",
+    description:
+      "Outdoor mural by muralist Marija Vidović (Marv) at Kafeterija in Batajnica, Belgrade (2026). Dedicated to the neighborhood of Batajnica, the piece tells a visual story rooted in local identity and everyday life. Assisted with the on-site wall painting execution.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796143866/batajnica-novi-mural-u-batajnici-umetnost-koja-prica-pricu-o.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796143567/batajnica-novi-mural-u-batajnici-umetnost-koja-prica-pricu-o-kraju_1__01.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796143581/d6af1e0d-32e9-4ac8-86d5-55a315338908.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/f_jpg/v1796143585/IMG_9737.heic",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/f_jpg/v1796143590/IMG_9738.heic"
+    ],
+    vimeoUrl: ""
   }
 ];
 
