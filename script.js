@@ -109,7 +109,7 @@ const PORTFOLIO_ITEMS = [
     title: "TEGET, 2023/2024",
     hoverText: "TEGET — 2023/2024",
     description:
-      "A series of large-scale interior murals created in collaboration with artist \"Yo\" for Teget Fit, a CrossFit and functional training gym in central Belgrade. Executed directly on raw concrete walls inside an industrial hall setting, the artwork was designed to complement the raw aesthetic and high-energy atmosphere of the training space. Due to the gym's daily schedule, the entire project was executed during overnight shifts.",
+      "A series of large-scale interior murals created in collaboration with artist \"Yo\" for Teget Fit, a CrossFit and functional training gym in central Belgrade. Executed directly on raw concrete walls inside an industrial hall setting, the artwork was designed to complement the raw aesthetic and high-energy atmosphere of the training space. Due to the gym's daily schedule, the entire project was executed during overnight shifts. Video: Aleksandar Vukobratović",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795867892/P1012590.jpg",
     galleryImages: [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795871272/IMG_2750.jpg",
