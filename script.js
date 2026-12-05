@@ -126,7 +126,7 @@ const PORTFOLIO_ITEMS = [
     title: "ARTBORETUM, 2024",
     hoverText: "ARTBORETUM 2024",
     description:
-      "Painted in 2024 in collaboration with Danilo Mimović and Pavle Ćurčić at the Faculty of Forestry's Arboretum in Belgrade. The piece connects visual expression with the surrounding living collection of native and exotic trees and plants within one of the city's greenest academic spaces.",
+      "Painted in 2024 in collaboration with Danilo Mimović and Pavle Ćurčić at the Faculty of Forestry's Arboretum in Belgrade. The piece connects visual expression with the surrounding living collection of native and exotic trees and plants within one of the city's greenest academic spaces. Sketch done by Danilo & Pavle. Photo/Video: Aleksandar Vukobratović",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873999/IMG_4645.jpg",
     galleryImages: [
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1795873997/D75_6416.jpg",
