@@ -82,6 +82,28 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000038.jpg
 // PORTFOLIO PROJEKTI (type: "commissions" ili "assistance")
 const PORTFOLIO_ITEMS = [
   {
+    id: "decathlon-big-shopping-center-2026",
+    type: "commissions",
+    title: "DECATHLON — BIG shopping center, 2026",
+    hoverText: "Decathlon, Big Shopping mall 2026.",
+    description:
+      "Large-scale entrance mural painted for Decathlon Serbia at BIG shopping center in Belgrade (2026). Executed in collaboration with Pavle Ćurčić and Jovan Ćurčić (QUAM) based on a sketch by Pavle Ćurčić developed in coordination with the brand, the vibrant, high-contrast composition captures the energy of Belgrade, sport, and dynamic movement.",
+    mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486616/image00005.jpg",
+    galleryImages: [
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486622/image00017.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486579/image00023.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486605/image00038.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486599/image00037.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486587/image00027.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486573/image00018.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486593/image00029.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486610/image00045.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486630/A142415-R1-18-19.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796486636/A142415-R1-16-21.jpg"
+    ],
+    vimeoUrl: ""
+  },
+  {
     id: "teget-2023-2024",
     type: "commissions",
     title: "TEGET, 2023/2024",
