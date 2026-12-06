@@ -422,6 +422,7 @@ body {
   inset: 0;
   transform-style: preserve-3d;
   will-change: transform;
+  pointer-events: none;
 }
 
 .stage-cards {
@@ -429,6 +430,7 @@ body {
   left: 50%;
   top: 50%;
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .stage-photo-card {
