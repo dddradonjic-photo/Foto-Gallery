@@ -1,3 +1,4 @@
+
 const SITE_CONFIG = {
   name: "David Radonjić",
   subtitle: "ARTIST / PHOTOGRAPHER",
@@ -208,8 +209,8 @@ const PORTFOLIO_ITEMS = [
       "The Dreamers, 58th October Salon - Belgrade Biennale, Belgrade, 2021, Photo: Nemanja Knezevic<br><br>Role: Wall Painting Execution<br>Part of the on-site painting team for this technically demanding mural. Working with Claudia Comte’s professional technicians and studio team was a great experience where I learned a lot about high-precision wall painting.",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135476/2021_CCOMTE_The-Dreamers_Biennale-Belgrade_NK_08.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135477/2021_CCOMTE_The_Dreamers_Biennale-Belgrade_NK_02.jpg",
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135499/2021_CCOMTE_The_Dreamers_Biennale-Belgrade_NK_12.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135477/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_02.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135499/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_12.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135506/20221018114952.jpg"
     ],
     vimeoUrl: ""
@@ -268,26 +269,7 @@ const LAYOUT_CONFIG = {
   maxItemsMobile: 2
 };
 
-// Lakša verzija za "letenje" kroz prostor dok se putuje kroz fotke
-function getFlyUrl(originalUrl, maxWidth = 420) {
-  if (!originalUrl || typeof originalUrl !== "string") return originalUrl;
-  const marker = "/image/upload/";
-  const idx = originalUrl.indexOf(marker);
-  if (idx === -1) return originalUrl;
-
-  let afterUpload = originalUrl.slice(idx + marker.length);
-  if (/\.heic$/i.test(afterUpload)) {
-    afterUpload = afterUpload.replace(/\.heic$/i, ".jpg");
-  }
-
-  if (/^(w_|c_|f_|q_|ar_|g_)/.test(afterUpload)) {
-    return `${originalUrl.slice(0, idx + marker.length)}${afterUpload}`;
-  }
-
-  return `${originalUrl.slice(0, idx + marker.length)}w_${maxWidth},c_limit,f_auto,q_55/${afterUpload}`;
-}
-
-// Optimizovana verzija za kartice i mozaik u portfoliju
+// Pretvara Cloudinary link u manju optimizovanu verziju za prikaz u galeriji/karticama
 function getThumbUrl(originalUrl, maxWidth = 900) {
   if (!originalUrl || typeof originalUrl !== "string") return originalUrl;
   const marker = "/image/upload/";
@@ -299,6 +281,7 @@ function getThumbUrl(originalUrl, maxWidth = 900) {
     afterUpload = afterUpload.replace(/\.heic$/i, ".jpg");
   }
 
+  // Ako već ima transformacije posle /upload/, ne dupliramo
   if (/^(w_|c_|f_|q_|ar_|g_)/.test(afterUpload)) {
     return `${originalUrl.slice(0, idx + marker.length)}${afterUpload}`;
   }
@@ -306,7 +289,7 @@ function getThumbUrl(originalUrl, maxWidth = 900) {
   return `${originalUrl.slice(0, idx + marker.length)}w_${maxWidth},c_limit,f_auto,q_auto/${afterUpload}`;
 }
 
-// Za uvećan prikaz se uvek koristi puni kvalitet
+// Za lightbox se uvek koristi puni originalni URL (uz konverziju .heic -> .jpg za browser)
 function getFullUrl(originalUrl) {
   if (!originalUrl || typeof originalUrl !== "string") return originalUrl;
   if (/\.heic$/i.test(originalUrl)) {
@@ -330,7 +313,7 @@ function getVimeoEmbedUrl(vimeoUrl) {
   return "";
 }
 
-function parsePhotoEntries(rawText, defaultMedium = "color") {
+function parsePhotoEntries(rawText) {
   const seen = new Set();
   const entries = [];
 
@@ -347,7 +330,7 @@ function parsePhotoEntries(rawText, defaultMedium = "color") {
     const rawTag = (parts[1] || "").toLowerCase();
     const category = ["people", "places", "fragments"].includes(rawTag) ? rawTag : "uncategorized";
 
-    entries.push({ url, category, medium: defaultMedium });
+    entries.push({ url, category });
   });
 
   return entries;
@@ -362,48 +345,9 @@ function shuffleArray(arr) {
   return copy;
 }
 
-/* ==========================================================================
-   GLAVNO STANJE APLIKACIJE I NAVIGACIJE
-   ========================================================================== */
-let currentSection = "home";
-let openDropdownGroup = null;
-const dropdownGroups = new Map();
-const ratioCache = new Map();
-const navButtons = new Map();
-let activeProjectDetail = null;
-
 // Lightbox (otvara punu rezoluciju fotografije)
 let lightboxEl = null;
 let lightboxImg = null;
-
-// Fullscreen prostorni mod za fotografiju
-let photoStageEl = null;
-let stageWorldEl = null;
-let stageCardsEl = null;
-let stageAnimFrame = null;
-
-const stageState = {
-  isOpen: false,
-  medium: "color", // "color" | "bw"
-  category: "all", // "all" | "people" | "places" | "fragments"
-  previousCategory: "all",
-  panX: 0,
-  panY: 0,
-  depthZ: 0,
-  targetPanX: 0,
-  targetPanY: 0,
-  targetDepthZ: 0,
-  isDragging: false,
-  dragMoved: false,
-  lastPointerX: 0,
-  lastPointerY: 0,
-  nodes: []
-};
-
-function restoreBodyScroll() {
-  document.body.style.overflowX = "hidden";
-  document.body.style.overflowY = "";
-}
 
 function createLightbox() {
   if (lightboxEl) return;
@@ -418,10 +362,7 @@ function createLightbox() {
   closeBtn.className = "lightbox-close";
   closeBtn.setAttribute("aria-label", "Zatvori fotografiju");
   closeBtn.innerHTML = "&times;";
-  closeBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeLightbox();
-  });
+  closeBtn.addEventListener("click", closeLightbox);
 
   lightboxImg = document.createElement("img");
   lightboxImg.className = "lightbox-image";
@@ -453,362 +394,21 @@ function closeLightbox() {
   if (!lightboxEl) return;
   lightboxEl.classList.remove("is-open");
   lightboxEl.setAttribute("aria-hidden", "true");
-  if (!photoStageEl || !photoStageEl.classList.contains("is-open")) {
-    restoreBodyScroll();
-  }
+  document.body.style.overflowX = "hidden";
+  document.body.style.overflowY = "";
 }
 
-/* ==========================================================================
-   FULLSCREEN PROSTORNI MOD ZA PHOTOGRAPHY (PUTOVANJE KROZ FOTOGRAFIJE)
-   ========================================================================== */
-function getFilteredStageEntries() {
-  if (stageState.medium === "bw") {
-    return parsePhotoEntries(rawBWLinks, "bw");
-  }
-  const colorEntries = parsePhotoEntries(rawColorLinks, "color");
-  if (stageState.category === "all") {
-    return colorEntries;
-  }
-  return colorEntries.filter((entry) => entry.category === stageState.category);
-}
+// Header i padajući meniji na dole
+let currentSection = "home";
+let currentCategory = "all";
+let currentSectionEntries = [];
+let currentOrderedItems = [];
+let activeProjectDetail = null;
+let openDropdownGroup = null; // "portfolio" | "photography" | null
+const dropdownGroups = new Map();
+const ratioCache = new Map();
+const navButtons = new Map();
 
-function buildSpatialNodes(entries) {
-  const shuffled = shuffleArray(entries);
-  const spreadX = Math.max(window.innerWidth * 0.95, 680);
-  const spreadY = Math.max(window.innerHeight * 0.72, 420);
-  const depthStep = 260;
-
-  return shuffled.map((entry, idx) => {
-    const angle = idx * 2.3999632;
-    const radiusFactor = Math.sqrt((idx + 0.6) / Math.max(shuffled.length, 1));
-
-    const x = Math.cos(angle) * radiusFactor * spreadX;
-    const y = Math.sin(angle) * radiusFactor * spreadY;
-    const z = -(idx % 12) * depthStep - ((idx * 73) % 140);
-
-    const maxW = idx % 4 === 0 ? 290 : idx % 3 === 0 ? 250 : 215;
-    const maxH = idx % 5 === 0 ? 220 : idx % 2 === 0 ? 260 : 225;
-
-    return {
-      ...entry,
-      x,
-      y,
-      z,
-      maxW,
-      maxH
-    };
-  });
-}
-
-function updateStageControlsUI() {
-  if (!photoStageEl) return;
-
-  photoStageEl.querySelectorAll("[data-stage-cat]").forEach((btn) => {
-    const cat = btn.dataset.stageCat;
-    const isActive = stageState.medium === "color" && stageState.category === cat;
-    btn.classList.toggle("is-active", isActive);
-  });
-
-  const bwBtn = photoStageEl.querySelector("[data-stage-bw]");
-  if (bwBtn) {
-    bwBtn.classList.toggle("is-active", stageState.medium === "bw");
-  }
-
-  const backCatBtn = photoStageEl.querySelector("[data-stage-back]");
-  if (backCatBtn) {
-    const showBack = stageState.medium === "bw" || stageState.category !== "all";
-    backCatBtn.style.display = showBack ? "inline-flex" : "none";
-  }
-
-  const statusEl = photoStageEl.querySelector("[data-stage-status]");
-  if (statusEl) {
-    const modeLabel =
-      stageState.medium === "bw"
-        ? "B&W ARCHIVE"
-        : `COLOR / ${stageState.category.toUpperCase()}`;
-    statusEl.textContent = `${modeLabel} · ${stageState.nodes.length} PHOTOS`;
-  }
-}
-
-function populateStageCards(entries, triggerWarp = true) {
-  if (!stageCardsEl) return;
-
-  stageState.nodes = buildSpatialNodes(entries);
-  stageState.panX = 0;
-  stageState.panY = 0;
-  stageState.targetPanX = 0;
-  stageState.targetPanY = 0;
-  stageState.depthZ = triggerWarp ? -520 : 0;
-  stageState.targetDepthZ = 0;
-
-  stageCardsEl.innerHTML = "";
-
-  if (!stageState.nodes.length) {
-    const empty = document.createElement("div");
-    empty.className = "stage-empty";
-    empty.textContent = "Nema fotografija u ovom izboru.";
-    stageCardsEl.appendChild(empty);
-    updateStageControlsUI();
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-
-  stageState.nodes.forEach((node) => {
-    const card = document.createElement("figure");
-    card.className = "stage-photo-card";
-    card.style.transform = `translate3d(${node.x}px, ${node.y}px, ${node.z}px)`;
-
-    const img = document.createElement("img");
-    img.src = getFlyUrl(node.url, 420);
-    img.alt = "Fotografija";
-    img.style.maxWidth = `${node.maxW}px`;
-    img.style.maxHeight = `${node.maxH}px`;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.draggable = false;
-
-    card.appendChild(img);
-
-    // Levi klik (bez prevlačenja) otvara uvećanu fotografiju u punom kvalitetu
-    card.addEventListener("click", (e) => {
-      if (e.button !== 0) return;
-      e.stopPropagation();
-      if (stageState.dragMoved) return;
-      openLightbox(node.url);
-    });
-
-    fragment.appendChild(card);
-  });
-
-  stageCardsEl.appendChild(fragment);
-  updateStageControlsUI();
-}
-
-function stepSpatialAnimation() {
-  if (!stageState.isOpen) return;
-
-  stageState.panX += (stageState.targetPanX - stageState.panX) * 0.1;
-  stageState.panY += (stageState.targetPanY - stageState.panY) * 0.1;
-  stageState.depthZ += (stageState.targetDepthZ - stageState.depthZ) * 0.09;
-
-  if (stageWorldEl) {
-    stageWorldEl.style.transform = `translate3d(${stageState.panX.toFixed(1)}px, ${stageState.panY.toFixed(1)}px, ${stageState.depthZ.toFixed(1)}px)`;
-  }
-
-  stageAnimFrame = requestAnimationFrame(stepSpatialAnimation);
-}
-
-function createPhotoStage() {
-  if (photoStageEl) return;
-
-  photoStageEl = document.createElement("section");
-  photoStageEl.id = "photography-spatial-stage";
-  photoStageEl.className = "photo-stage";
-  photoStageEl.setAttribute("aria-hidden", "true");
-
-  const topBar = document.createElement("div");
-  topBar.className = "stage-topbar";
-
-  const leftControls = document.createElement("div");
-  leftControls.className = "stage-nav-group";
-
-  const backBtn = document.createElement("button");
-  backBtn.type = "button";
-  backBtn.className = "stage-btn stage-back-btn";
-  backBtn.dataset.stageBack = "true";
-  backBtn.textContent = "← BACK TO ALL";
-  backBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    stageState.medium = "color";
-    stageState.category = "all";
-    populateStageCards(getFilteredStageEntries(), true);
-  });
-  leftControls.appendChild(backBtn);
-
-  PHOTO_CATEGORIES.forEach(({ id, label }) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "stage-btn";
-    btn.dataset.stageCat = id;
-    btn.textContent = label;
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      stageState.medium = "color";
-      stageState.category = id;
-      stageState.previousCategory = id;
-      populateStageCards(getFilteredStageEntries(), true);
-    });
-    leftControls.appendChild(btn);
-  });
-
-  const bwBtn = document.createElement("button");
-  bwBtn.type = "button";
-  bwBtn.className = "stage-btn stage-bw-btn";
-  bwBtn.dataset.stageBw = "true";
-  bwBtn.textContent = "B&W FOLDER";
-  bwBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (stageState.medium !== "bw") {
-      stageState.previousCategory = stageState.category;
-    }
-    stageState.medium = "bw";
-    populateStageCards(getFilteredStageEntries(), true);
-  });
-  leftControls.appendChild(bwBtn);
-
-  const rightControls = document.createElement("div");
-  rightControls.className = "stage-right-group";
-
-  const statusSpan = document.createElement("span");
-  statusSpan.className = "stage-status";
-  statusSpan.dataset.stageStatus = "true";
-
-  const resetBtn = document.createElement("button");
-  resetBtn.type = "button";
-  resetBtn.className = "stage-btn";
-  resetBtn.textContent = "CENTER";
-  resetBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    stageState.targetPanX = 0;
-    stageState.targetPanY = 0;
-    stageState.targetDepthZ = 0;
-  });
-
-  const closeBtn = document.createElement("button");
-  closeBtn.type = "button";
-  closeBtn.className = "stage-btn stage-close-btn";
-  closeBtn.textContent = "CLOSE ×";
-  closeBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closePhotoStage();
-  });
-
-  rightControls.appendChild(statusSpan);
-  rightControls.appendChild(resetBtn);
-  rightControls.appendChild(closeBtn);
-
-  topBar.appendChild(leftControls);
-  topBar.appendChild(rightControls);
-
-  const viewport = document.createElement("div");
-  viewport.className = "stage-viewport";
-
-  stageWorldEl = document.createElement("div");
-  stageWorldEl.className = "stage-world";
-
-  stageCardsEl = document.createElement("div");
-  stageCardsEl.className = "stage-cards";
-
-  stageWorldEl.appendChild(stageCardsEl);
-  viewport.appendChild(stageWorldEl);
-
-  const hintBar = document.createElement("div");
-  hintBar.className = "stage-hint";
-  hintBar.textContent = "DRAG TO MOVE · SCROLL TO FLY THROUGH DEPTH · LEFT CLICK PHOTO FOR FULL QUALITY";
-
-  photoStageEl.appendChild(topBar);
-  photoStageEl.appendChild(viewport);
-  photoStageEl.appendChild(hintBar);
-
-  // Kretanje mišem / dodirom — bez hvatanja pointera na pointerdown da bi klik direktno pogodio sliku
-  let activePointerId = null;
-
-  viewport.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    stageState.isDragging = true;
-    stageState.dragMoved = false;
-    activePointerId = e.pointerId;
-    stageState.lastPointerX = e.clientX;
-    stageState.lastPointerY = e.clientY;
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!stageState.isDragging || e.pointerId !== activePointerId) return;
-    const dx = e.clientX - stageState.lastPointerX;
-    const dy = e.clientY - stageState.lastPointerY;
-    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
-      stageState.dragMoved = true;
-    }
-    stageState.lastPointerX = e.clientX;
-    stageState.lastPointerY = e.clientY;
-
-    stageState.targetPanX = Math.max(-1400, Math.min(1400, stageState.targetPanX + dx * 1.35));
-    stageState.targetPanY = Math.max(-950, Math.min(950, stageState.targetPanY + dy * 1.35));
-  });
-
-  const endDrag = (e) => {
-    if (!stageState.isDragging || e.pointerId !== activePointerId) return;
-    stageState.isDragging = false;
-    activePointerId = null;
-  };
-
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
-
-  // Letenje kroz dubinu točkićem / skrolom
-  viewport.addEventListener(
-    "wheel",
-    (e) => {
-      e.preventDefault();
-      const delta = e.deltaY;
-      stageState.targetDepthZ = Math.max(
-        -1200,
-        Math.min(1900, stageState.targetDepthZ - delta * 0.85)
-      );
-    },
-    { passive: false }
-  );
-
-  document.addEventListener("keydown", (e) => {
-    if (
-      e.key === "Escape" &&
-      stageState.isOpen &&
-      (!lightboxEl || !lightboxEl.classList.contains("is-open"))
-    ) {
-      closePhotoStage();
-    }
-  });
-
-  document.body.appendChild(photoStageEl);
-}
-
-function openPhotoStage(initialMedium = "color") {
-  createPhotoStage();
-  stageState.isOpen = true;
-  stageState.medium = initialMedium === "bw" ? "bw" : "color";
-  stageState.category = "all";
-
-  photoStageEl.classList.add("is-open");
-  photoStageEl.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-
-  populateStageCards(getFilteredStageEntries(), true);
-
-  if (stageAnimFrame) cancelAnimationFrame(stageAnimFrame);
-  stageAnimFrame = requestAnimationFrame(stepSpatialAnimation);
-}
-
-function closePhotoStage() {
-  if (!photoStageEl) return;
-  stageState.isOpen = false;
-  photoStageEl.classList.remove("is-open");
-  photoStageEl.setAttribute("aria-hidden", "true");
-  restoreBodyScroll();
-
-  if (stageAnimFrame) {
-    cancelAnimationFrame(stageAnimFrame);
-    stageAnimFrame = null;
-  }
-
-  if (currentSection === "color" || currentSection === "bw") {
-    navigateTo("home");
-  }
-}
-
-/* ==========================================================================
-   NAVIGACIJA, HEADER I SEKCIJE (HOME, PORTFOLIO, CONTACT)
-   ========================================================================== */
 function setOpenDropdown(groupName) {
   openDropdownGroup = groupName;
   dropdownGroups.forEach((groupEl, name) => {
@@ -877,11 +477,6 @@ function createDropdownGroup(groupName, labelText, subItems) {
     setOpenDropdown(nextState ? groupName : null);
     setActiveNav(currentSection);
 
-    if (groupName === "photography") {
-      openPhotoStage("color");
-      return;
-    }
-
     if (nextState && subItems.length && !subItems.some((s) => s.key === currentSection)) {
       navigateTo(subItems[0].key, { keepDropdownOpen: true });
     }
@@ -897,13 +492,7 @@ function createDropdownGroup(groupName, labelText, subItems) {
     subBtn.textContent = label;
     subBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (key === "bw") {
-        openPhotoStage("bw");
-      } else if (key === "color") {
-        openPhotoStage("color");
-      } else {
-        navigateTo(key, { keepDropdownOpen: true });
-      }
+      navigateTo(key, { keepDropdownOpen: true });
     });
     navButtons.set(key, subBtn);
     subMenu.appendChild(subBtn);
@@ -945,6 +534,7 @@ function renderHeaderAndShell() {
     nav.className = "site-nav";
     nav.setAttribute("aria-label", "Glavna navigacija");
 
+    // 1. HOME
     const homeBtn = document.createElement("button");
     homeBtn.type = "button";
     homeBtn.className = "nav-link";
@@ -955,18 +545,21 @@ function renderHeaderAndShell() {
     navButtons.set("home", homeBtn);
     nav.appendChild(homeBtn);
 
+    // 2. PORTFOLIO (klizi na dole: COMMISSIONS / ASSISTANCE)
     const portfolioGroup = createDropdownGroup("portfolio", "PORTFOLIO", [
       { key: "commissions", label: "COMMISSIONS" },
       { key: "assistance", label: "ASSISTANCE" }
     ]);
     nav.appendChild(portfolioGroup);
 
+    // 3. PHOTOGRAPHY (klizi na dole: COLOR / B&W)
     const photoGroup = createDropdownGroup("photography", "PHOTOGRAPHY", [
       { key: "color", label: "COLOR" },
       { key: "bw", label: "B&W" }
     ]);
     nav.appendChild(photoGroup);
 
+    // 4. CONTACT
     const contactBtn = document.createElement("button");
     contactBtn.type = "button";
     contactBtn.className = "nav-link";
@@ -1145,6 +738,68 @@ function renderMosaicGridInto(targetEl, items) {
 
     targetEl.appendChild(rowEl);
   });
+}
+
+function buildFilterBar(container) {
+  const bar = document.createElement("div");
+  bar.className = "category-filter-bar";
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Filter kategorija fotografija");
+
+  PHOTO_CATEGORIES.forEach(({ id, label }) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "category-chip";
+    if (currentCategory === id) {
+      btn.classList.add("is-active");
+    }
+    btn.textContent = label;
+    btn.addEventListener("click", () => {
+      if (currentCategory === id) return;
+      currentCategory = id;
+      applyCategoryFilter(container);
+    });
+    bar.appendChild(btn);
+  });
+
+  return bar;
+}
+
+function renderMosaic(container, items) {
+  const settings = getViewportSettings();
+
+  container.innerHTML = "";
+  container.style.display = "flex";
+  container.style.flexDirection = "column";
+  container.style.gap = `${settings.gap}px`;
+
+  container.appendChild(buildFilterBar(container));
+
+  if (!items.length) {
+    const emptyMsg = document.createElement("p");
+    emptyMsg.className = "category-empty-msg";
+    emptyMsg.textContent = "Još uvek nema označenih fotografija u ovoj kategoriji.";
+    container.appendChild(emptyMsg);
+    return;
+  }
+
+  const gridWrap = document.createElement("div");
+  gridWrap.className = "mosaic-grid-wrap";
+  container.appendChild(gridWrap);
+  renderMosaicGridInto(gridWrap, items);
+}
+
+function applyCategoryFilter(container) {
+  const filteredEntries =
+    currentCategory === "all"
+      ? currentSectionEntries
+      : currentSectionEntries.filter((entry) => entry.category === currentCategory);
+
+  currentOrderedItems = filteredEntries
+    .map((entry) => ratioCache.get(entry.url))
+    .filter(Boolean);
+
+  renderMosaic(container, currentOrderedItems);
 }
 
 function renderHome(container) {
@@ -1347,9 +1002,77 @@ function renderContact(container) {
   `;
 }
 
+function loadDimensionsAndRender(container, entries) {
+  if (!entries.length) {
+    container.style.display = "block";
+    container.innerHTML = `
+      <section class="contact-section">
+        <p>Još uvek nema dodatih fotografija u ovoj sekciji.</p>
+      </section>
+    `;
+    return;
+  }
+
+  const shuffledEntries = shuffleArray(entries);
+  currentSectionEntries = shuffledEntries;
+
+  // Prikaži odmah ono što već imamo u kešu, a za ostale učitaj dimenzije preko male slike
+  const settings = getViewportSettings();
+  let renderedOnce = false;
+  let loadedCount = 0;
+
+  const maybeRenderProgress = () => {
+    const readyItems = shuffledEntries
+      .map((entry) => ratioCache.get(entry.url))
+      .filter(Boolean);
+
+    if (!readyItems.length) return;
+
+    if (!renderedOnce && (loadedCount >= Math.min(4, shuffledEntries.length) || loadedCount === shuffledEntries.length)) {
+      renderedOnce = true;
+      currentOrderedItems = readyItems;
+      renderMosaic(container, currentOrderedItems);
+    } else if (renderedOnce && loadedCount === shuffledEntries.length) {
+      applyCategoryFilter(container);
+    }
+  };
+
+  maybeRenderProgress();
+
+  shuffledEntries.forEach((entry) => {
+    if (ratioCache.has(entry.url)) {
+      loadedCount += 1;
+      maybeRenderProgress();
+      return;
+    }
+
+    const probe = new Image();
+    probe.decoding = "async";
+    probe.onload = () => {
+      const w = probe.naturalWidth || 4;
+      const h = probe.naturalHeight || 3;
+      ratioCache.set(entry.url, { url: entry.url, ratio: w / h, naturalWidth: w, naturalHeight: h });
+      loadedCount += 1;
+      if (currentSection === "color" || currentSection === "bw") {
+        maybeRenderProgress();
+      }
+    };
+    probe.onerror = () => {
+      ratioCache.set(entry.url, { url: entry.url, ratio: 4 / 3, naturalWidth: 4, naturalHeight: 3 });
+      loadedCount += 1;
+      if (currentSection === "color" || currentSection === "bw") {
+        maybeRenderProgress();
+      }
+    };
+    // Dimenzije merimo na manjoj slici da telefon ne povuče ceo 5+ MB fajl samo zbog merenja
+    probe.src = getThumbUrl(entry.url, settings.thumbWidth);
+  });
+}
+
 function navigateTo(section, options = {}) {
   const { keepDropdownOpen = false } = options;
   currentSection = section;
+  currentCategory = "all";
   activeProjectDetail = null;
 
   if (!keepDropdownOpen) {
@@ -1366,16 +1089,15 @@ function navigateTo(section, options = {}) {
   } else if (section === "assistance") {
     renderPortfolioSection(container, "assistance");
   } else if (section === "color") {
-    openPhotoStage("color");
+    loadDimensionsAndRender(container, parsePhotoEntries(rawColorLinks));
   } else if (section === "bw") {
-    openPhotoStage("bw");
+    loadDimensionsAndRender(container, parsePhotoEntries(rawBWLinks));
   } else if (section === "contact") {
     renderContact(container);
   }
 }
 
 createLightbox();
-createPhotoStage();
 navigateTo("home");
 
 let resizeTimer;
@@ -1384,7 +1106,9 @@ window.addEventListener("resize", () => {
   resizeTimer = setTimeout(() => {
     const container = document.getElementById("gallery");
     if (!container) return;
-    if (activeProjectDetail) {
+    if ((currentSection === "color" || currentSection === "bw") && currentOrderedItems.length) {
+      renderMosaic(container, currentOrderedItems);
+    } else if (activeProjectDetail) {
       const mosaicTarget = document.getElementById("project-detail-mosaic");
       if (mosaicTarget && Array.isArray(activeProjectDetail.galleryImages)) {
         const records = activeProjectDetail.galleryImages
