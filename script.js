@@ -318,15 +318,23 @@ function getThumbUrl(originalUrl, maxWidth = 900) {
   return `${originalUrl.slice(0, idx + marker.length)}w_${maxWidth},c_limit,f_auto,q_auto/${afterUpload}`;
 }
 
-// Za lightbox se uvek koristi puni originalni URL (uz konverziju .heic -> .jpg za browser)
+// Za lightbox koristi optimizovanu punu rezoluciju (bez sirovog CDN konflikta)
 function getFullUrl(originalUrl) {
   if (!originalUrl || typeof originalUrl !== "string") return originalUrl;
-  if (/\.heic$/i.test(originalUrl)) {
-    return originalUrl
-      .replace("/image/upload/", "/image/upload/f_jpg/")
-      .replace(/\.heic$/i, ".jpg");
+  const marker = "/image/upload/";
+  const idx = originalUrl.indexOf(marker);
+  if (idx === -1) return originalUrl;
+
+  let afterUpload = originalUrl.slice(idx + marker.length);
+  if (/\.heic$/i.test(afterUpload)) {
+    afterUpload = afterUpload.replace(/\.heic$/i, ".jpg");
   }
-  return originalUrl;
+
+  if (/^(w_|c_|f_|q_|ar_|g_)/.test(afterUpload)) {
+    return `${originalUrl.slice(0, idx + marker.length)}${afterUpload}`;
+  }
+
+  return `${originalUrl.slice(0, idx + marker.length)}w_2000,c_limit,f_auto,q_auto/${afterUpload}`;
 }
 
 function getVimeoEmbedUrl(vimeoUrl) {
