@@ -67,7 +67,7 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1795299904/000066.jpg everyday
 `;
 
 const rawBWLinks = `
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000003.jpg everyday | Kalenić Market
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000003.jpg outside | Kalenić Market
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497165/000006.jpg everyday | Texture 1, 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299860/000013.jpg people | Paja and immigrants, 2016/17
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497259/000035.jpg everyday | Texture 2, 2017
@@ -84,11 +84,11 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1796497223/000022.jpg everyday
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497247/000023.jpg everyday | Texture 3, 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497252/000025.jpg everyday | Texture 5, 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497264/000008.jpg everyday | Texture 4
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497408/000026.jpg everyday | Architecture 2, 2017
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497293/000034.jpg everyday | Architecture 1, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497408/000026.jpg Places | Architecture 2, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497293/000034.jpg Places | Architecture 1, 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497324/000035_2.jpg outside | Fox, Golf II
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497415/000024.jpg everyday | Architecture 3, 2017
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497420/000010.jpg everyday | Architecture 4, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497415/000024.jpg Places | Architecture 3, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497420/000010.jpg Places | Architecture 4, 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498468/karmir_13.jpg people | EuroAzija
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498474/karmir_7.jpg people
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498480/karmir_35.jpg people
