@@ -100,6 +100,12 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1796498511/karmir_8.jpg everyd
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498517/karmir_3.jpg people
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498530/karmir_19.jpg places
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796498536/karmir_32.jpg people | Mihajlo
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570314/000046.jpg places | Vuk
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570314/000006.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570314/000031.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570314/000037.jpg people
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570723/000035.jpg places
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796570723/000040.jpg places
 `;
 
 // PORTFOLIO PROJEKTI (type: "commissions" ili "assistance")
