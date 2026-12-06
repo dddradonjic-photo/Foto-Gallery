@@ -429,9 +429,8 @@ function createLightbox() {
 
 function openLightbox(originalUrl, captionText = "") {
   createLightbox();
-  lightboxImg.src = getFullUrl(originalUrl);
-
   const cleanCaption = typeof captionText === "string" ? captionText.trim() : "";
+
   if (cleanCaption) {
     lightboxCaption.textContent = cleanCaption;
     lightboxCaption.style.display = "block";
@@ -439,6 +438,9 @@ function openLightbox(originalUrl, captionText = "") {
     lightboxCaption.textContent = "";
     lightboxCaption.style.display = "none";
   }
+
+  lightboxImg.removeAttribute("src");
+  lightboxImg.src = getFullUrl(originalUrl);
 
   lightboxEl.classList.add("is-open");
   lightboxEl.setAttribute("aria-hidden", "false");
@@ -769,9 +771,13 @@ function renderMosaicGridInto(targetEl, items) {
       : Math.max(Math.min(idealHeight, settings.rowHeight * 1.3), settings.rowHeight * 0.8);
 
     row.items.forEach((entry) => {
+      const targetUrl = entry.url;
+      const targetCaption = entry.caption || "";
+
       const figure = document.createElement("figure");
       figure.className = "photo-item";
       figure.classList.add(entry.isPortrait ? "is-portrait" : "is-landscape");
+      figure.dataset.photoUrl = targetUrl;
 
       const width = Math.round(rowHeight * entry.effectiveRatio);
       const height = Math.round(rowHeight);
@@ -781,12 +787,15 @@ function renderMosaicGridInto(targetEl, items) {
       figure.style.height = `${height}px`;
 
       const img = document.createElement("img");
-      img.src = getThumbUrl(entry.url, settings.thumbWidth);
-      img.alt = entry.caption || "Photograph";
-      img.loading = "lazy";
+      img.src = getThumbUrl(targetUrl, settings.thumbWidth);
+      img.alt = targetCaption || "Photograph";
       img.decoding = "async";
 
-      figure.addEventListener("click", () => openLightbox(entry.url, entry.caption || ""));
+      figure.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox(targetUrl, targetCaption);
+      });
+
       figure.appendChild(img);
       rowEl.appendChild(figure);
     });
@@ -1072,40 +1081,21 @@ function loadDimensionsAndRender(container, entries) {
     return;
   }
 
+  const targetSection = currentSection;
   const shuffledEntries = shuffleArray(entries);
   currentSectionEntries = shuffledEntries;
 
-  // Prikaži odmah ono što već imamo u kešu, a za ostale učitaj dimenzije preko male slike
   const settings = getViewportSettings();
-  let renderedOnce = false;
   let loadedCount = 0;
 
+  // Prikaži odmah ako su sve već keširane, ili kad stigne prvih nekoliko
   const maybeRenderProgress = () => {
-    const filteredEntries =
-      currentCategory === "all"
-        ? shuffledEntries
-        : shuffledEntries.filter((entry) => entry.category === currentCategory);
+    if (currentSection !== targetSection) return;
 
-    const readyItems = filteredEntries
-      .map((entry) => {
-        const cached = ratioCache.get(entry.url);
-        if (!cached) return null;
-        return { ...cached, caption: entry.caption || "" };
-      })
-      .filter(Boolean);
-
-    if (!readyItems.length) return;
-
-    if (!renderedOnce && (loadedCount >= Math.min(4, shuffledEntries.length) || loadedCount === shuffledEntries.length)) {
-      renderedOnce = true;
-      currentOrderedItems = readyItems;
-      renderMosaic(container, currentOrderedItems);
-    } else if (renderedOnce && loadedCount === shuffledEntries.length) {
+    if (loadedCount === shuffledEntries.length || loadedCount >= Math.min(6, shuffledEntries.length)) {
       applyCategoryFilter(container);
     }
   };
-
-  maybeRenderProgress();
 
   shuffledEntries.forEach((entry) => {
     if (ratioCache.has(entry.url)) {
@@ -1121,20 +1111,17 @@ function loadDimensionsAndRender(container, entries) {
       const h = probe.naturalHeight || 3;
       ratioCache.set(entry.url, { url: entry.url, ratio: w / h, naturalWidth: w, naturalHeight: h });
       loadedCount += 1;
-      if (currentSection === "color" || currentSection === "bw") {
-        maybeRenderProgress();
-      }
+      maybeRenderProgress();
     };
     probe.onerror = () => {
       ratioCache.set(entry.url, { url: entry.url, ratio: 4 / 3, naturalWidth: 4, naturalHeight: 3 });
       loadedCount += 1;
-      if (currentSection === "color" || currentSection === "bw") {
-        maybeRenderProgress();
-      }
+      maybeRenderProgress();
     };
-    // Dimenzije merimo na manjoj slici da telefon ne povuče ceo 5+ MB fajl samo zbog merenja
     probe.src = getThumbUrl(entry.url, settings.thumbWidth);
   });
+
+  maybeRenderProgress();
 }
 
 function navigateTo(section, options = {}) {
