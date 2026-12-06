@@ -727,7 +727,7 @@ function createPhotoStage() {
     if (!stageState.isDragging || e.pointerId !== activePointerId) return;
     const dx = e.clientX - stageState.lastPointerX;
     const dy = e.clientY - stageState.lastPointerY;
-    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
       stageState.dragMoved = true;
     }
     stageState.lastPointerX = e.clientX;
