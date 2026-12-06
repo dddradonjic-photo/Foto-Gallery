@@ -771,13 +771,14 @@ function renderMosaicGridInto(targetEl, items) {
       : Math.max(Math.min(idealHeight, settings.rowHeight * 1.3), settings.rowHeight * 0.8);
 
     row.items.forEach((entry) => {
-      const targetUrl = entry.url;
-      const targetCaption = entry.caption || "";
+      const itemUrl = String(entry.url);
+      const itemCaption = String(entry.caption || "");
 
       const figure = document.createElement("figure");
       figure.className = "photo-item";
       figure.classList.add(entry.isPortrait ? "is-portrait" : "is-landscape");
-      figure.dataset.photoUrl = targetUrl;
+      figure.dataset.url = itemUrl;
+      figure.dataset.caption = itemCaption;
 
       const width = Math.round(rowHeight * entry.effectiveRatio);
       const height = Math.round(rowHeight);
@@ -787,13 +788,13 @@ function renderMosaicGridInto(targetEl, items) {
       figure.style.height = `${height}px`;
 
       const img = document.createElement("img");
-      img.src = getThumbUrl(targetUrl, settings.thumbWidth);
-      img.alt = targetCaption || "Photograph";
+      img.src = getThumbUrl(itemUrl, settings.thumbWidth);
+      img.alt = itemCaption || "Photograph";
       img.decoding = "async";
 
       figure.addEventListener("click", (e) => {
         e.stopPropagation();
-        openLightbox(targetUrl, targetCaption);
+        openLightbox(figure.dataset.url, figure.dataset.caption || "");
       });
 
       figure.appendChild(img);
@@ -1070,7 +1071,11 @@ function renderContact(container) {
   `;
 }
 
+let sectionRenderTimer = null;
+
 function loadDimensionsAndRender(container, entries) {
+  clearTimeout(sectionRenderTimer);
+
   if (!entries.length) {
     container.style.display = "block";
     container.innerHTML = `
@@ -1086,21 +1091,25 @@ function loadDimensionsAndRender(container, entries) {
   currentSectionEntries = shuffledEntries;
 
   const settings = getViewportSettings();
-  let loadedCount = 0;
+  let settledCount = 0;
+  let hasRendered = false;
 
-  // Prikaži odmah ako su sve već keširane, ili kad stigne prvih nekoliko
-  const maybeRenderProgress = () => {
-    if (currentSection !== targetSection) return;
-
-    if (loadedCount === shuffledEntries.length || loadedCount >= Math.min(6, shuffledEntries.length)) {
-      applyCategoryFilter(container);
-    }
+  const finishRender = () => {
+    if (hasRendered || currentSection !== targetSection) return;
+    hasRendered = true;
+    clearTimeout(sectionRenderTimer);
+    applyCategoryFilter(container);
   };
+
+  // Fallback ako neki link sporo odgovori, da ne čeka beskonačno
+  sectionRenderTimer = setTimeout(finishRender, 1200);
 
   shuffledEntries.forEach((entry) => {
     if (ratioCache.has(entry.url)) {
-      loadedCount += 1;
-      maybeRenderProgress();
+      settledCount += 1;
+      if (settledCount === shuffledEntries.length) {
+        finishRender();
+      }
       return;
     }
 
@@ -1110,18 +1119,20 @@ function loadDimensionsAndRender(container, entries) {
       const w = probe.naturalWidth || 4;
       const h = probe.naturalHeight || 3;
       ratioCache.set(entry.url, { url: entry.url, ratio: w / h, naturalWidth: w, naturalHeight: h });
-      loadedCount += 1;
-      maybeRenderProgress();
+      settledCount += 1;
+      if (settledCount === shuffledEntries.length) {
+        finishRender();
+      }
     };
     probe.onerror = () => {
       ratioCache.set(entry.url, { url: entry.url, ratio: 4 / 3, naturalWidth: 4, naturalHeight: 3 });
-      loadedCount += 1;
-      maybeRenderProgress();
+      settledCount += 1;
+      if (settledCount === shuffledEntries.length) {
+        finishRender();
+      }
     };
     probe.src = getThumbUrl(entry.url, settings.thumbWidth);
   });
-
-  maybeRenderProgress();
 }
 
 function navigateTo(section, options = {}) {
