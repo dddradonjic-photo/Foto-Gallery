@@ -711,21 +711,23 @@ function createPhotoStage() {
   photoStageEl.appendChild(viewport);
   photoStageEl.appendChild(hintBar);
 
-  // Kretanje mišem / dodirom (samo levi klik / dodir)
+  // Kretanje mišem / dodirom — bez hvatanja pointera na pointerdown da bi klik direktno pogodio sliku
+  let activePointerId = null;
+
   viewport.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     stageState.isDragging = true;
     stageState.dragMoved = false;
+    activePointerId = e.pointerId;
     stageState.lastPointerX = e.clientX;
     stageState.lastPointerY = e.clientY;
-    viewport.setPointerCapture(e.pointerId);
   });
 
-  viewport.addEventListener("pointermove", (e) => {
-    if (!stageState.isDragging) return;
+  window.addEventListener("pointermove", (e) => {
+    if (!stageState.isDragging || e.pointerId !== activePointerId) return;
     const dx = e.clientX - stageState.lastPointerX;
     const dy = e.clientY - stageState.lastPointerY;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
       stageState.dragMoved = true;
     }
     stageState.lastPointerX = e.clientX;
@@ -736,15 +738,13 @@ function createPhotoStage() {
   });
 
   const endDrag = (e) => {
-    if (!stageState.isDragging) return;
+    if (!stageState.isDragging || e.pointerId !== activePointerId) return;
     stageState.isDragging = false;
-    if (viewport.hasPointerCapture(e.pointerId)) {
-      viewport.releasePointerCapture(e.pointerId);
-    }
+    activePointerId = null;
   };
 
-  viewport.addEventListener("pointerup", endDrag);
-  viewport.addEventListener("pointercancel", endDrag);
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
   // Letenje kroz dubinu točkićem / skrolom
   viewport.addEventListener(
