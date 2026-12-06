@@ -68,14 +68,14 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1795299904/000066.jpg everyday
 
 const rawBWLinks = `
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000003.jpg outside | Kalenić Market
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497165/000006.jpg everyday | Texture 1, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584565/000006_1.jpg everyday | Texture 1 2017
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299860/000013.jpg people | Paja and immigrants, 2016/17
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497259/000035.jpg everyday | Texture 2, 2017
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497098/000033.jpg people | Zemun
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584408/000035_1.jpg everyday | Texture 2 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584442/000033_1_1.jpg people | Zemun
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299863/000036.jpg places | Immigrants, 2016/17
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497093/000031.jpg people | Taš
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497127/000040.jpg people | Rakula
-https://res.cloudinary.com/zcvep3xs/image/upload/v1796497110/000037.jpg outside | Maskova
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584347/000031_1.jpg people | Taš
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584372/000040_1.jpg people | Rakula
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796584509/000037_1.jpg outside | Maskova
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000038.jpg places | The Beginning of the End
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497088/000004.jpg outside | Cat
 https://res.cloudinary.com/zcvep3xs/image/upload/v1796497132/000045.jpg people | Frko
