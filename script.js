@@ -1,4 +1,3 @@
-
 const SITE_CONFIG = {
   name: "David Radonjić",
   subtitle: "ARTIST / PHOTOGRAPHER",
@@ -11,10 +10,11 @@ const SITE_CONFIG = {
   homePhoto: "https://res.cloudinary.com/zcvep3xs/image/upload/v1795351910/received_493916864107740.jpg"
 };
 
-// KAKO SE DODAJU KATEGORIJE:
-// Pored linka (posle jednog razmaka) dopiši: people, places ili fragments
-// Primer: https://res.cloudinary.com/.../slika.jpg people
-// Ako ne dopišeš ništa pored linka, slika se svakako vidi u ALL.
+// KAKO SE DODAJU KATEGORIJE I OPIS:
+// Format po redu: LINK kategorija | Opis na engleskom (opciono)
+// Kategorije: people, places, everyday, outside
+// Primer: https://res.cloudinary.com/.../slika.jpg people | Zemun
+// Ako nema "|" i opisa, ispod uvećane slike neće pisati ništa.
 
 const rawColorLinks = `
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795300399/B_20.jpg people
@@ -56,28 +56,50 @@ https://res.cloudinary.com/zcvep3xs/image/upload/v1795300197/f_69_38.jpg places
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299906/000068.jpg places
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299905/000047.jpg places
 https://res.cloudinary.com/zcvep3xs/image/upload/v1795299904/000056.jpg places
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300216/f_69_33.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300212/f_69_14.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300209/f_69_32.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300209/f_69_31.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300208/f_69_20.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795300201/f_69_13.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299906/000067.jpg fragments
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299904/000066.jpg fragments
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300216/f_69_33.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300212/f_69_14.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300209/f_69_32.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300209/f_69_31.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300208/f_69_20.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795300201/f_69_13.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299906/000067.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299904/000066.jpg everyday
 `;
 
 const rawBWLinks = `
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000003.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000046.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299860/000006.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299860/000013.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299862/000035.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299862/000033.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299863/000036.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299862/000031.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000040.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000037.jpg
-https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000038.jpg
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299859/000003.jpg everyday | Kalenić Market
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497165/000006.jpg everyday | Texture 1, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299860/000013.jpg people | Paja and immigrants, 2016/17
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497259/000035.jpg everyday | Texture 2, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497098/000033.jpg people | Zemun
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299863/000036.jpg places | Immigrants, 2016/17
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497093/000031.jpg people | Taš
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497127/000040.jpg people | Rakula
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497110/000037.jpg outside | Maskova
+https://res.cloudinary.com/zcvep3xs/image/upload/v1795299864/000038.jpg places | The Beginning of the End
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497088/000004.jpg outside | Cat
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497132/000045.jpg people | Frko
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497144/000048.jpg people | Žeka
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497223/000022.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497247/000023.jpg everyday | Texture 3, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497252/000025.jpg everyday | Texture 5, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497264/000008.jpg everyday | Texture 4
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497408/000026.jpg everyday | Architecture 2, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497293/000034.jpg everyday | Architecture 1, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497324/000035_2.jpg outside | Fox, Golf II
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497415/000024.jpg everyday | Architecture 3, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796497420/000010.jpg everyday | Architecture 4, 2017
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498468/karmir_13.jpg people | EuroAzija
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498474/karmir_7.jpg people
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498480/karmir_35.jpg people
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498493/karmir_14.jpg people | Miške
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498487/karmir_16.jpg places
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498499/karmir_36.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498505/karmir_33.jpg people
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498511/karmir_8.jpg everyday
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498517/karmir_3.jpg people
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498530/karmir_19.jpg places
+https://res.cloudinary.com/zcvep3xs/image/upload/v1796498536/karmir_32.jpg people | Mihajlo
 `;
 
 // PORTFOLIO PROJEKTI (type: "commissions" ili "assistance")
@@ -209,8 +231,8 @@ const PORTFOLIO_ITEMS = [
       "The Dreamers, 58th October Salon - Belgrade Biennale, Belgrade, 2021, Photo: Nemanja Knezevic<br><br>Role: Wall Painting Execution<br>Part of the on-site painting team for this technically demanding mural. Working with Claudia Comte’s professional technicians and studio team was a great experience where I learned a lot about high-precision wall painting.",
     mainImage: "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135476/2021_CCOMTE_The-Dreamers_Biennale-Belgrade_NK_08.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135477/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_02.jpg",
-      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135499/2021_CCOMTE_The_Dreamers_Biennale_Belgrade_NK_12.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135477/2021_CCOMTE_The_Dreamers_Biennale-Belgrade_NK_02.jpg",
+      "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135499/2021_CCOMTE_The_Dreamers_Biennale-Belgrade_NK_12.jpg",
       "https://res.cloudinary.com/zcvep3xs/image/upload/v1796135506/20221018114952.jpg"
     ],
     vimeoUrl: ""
@@ -255,7 +277,8 @@ const PHOTO_CATEGORIES = [
   { id: "all", label: "ALL" },
   { id: "people", label: "PEOPLE" },
   { id: "places", label: "PLACES" },
-  { id: "fragments", label: "FRAGMENTS" }
+  { id: "everyday", label: "EVERYDAY" },
+  { id: "outside", label: "OUTSIDE" }
 ];
 
 const LAYOUT_CONFIG = {
@@ -321,16 +344,22 @@ function parsePhotoEntries(rawText) {
     const cleaned = line.trim().replace(/^["']|["'],?$/g, "");
     if (!cleaned) return;
 
-    const parts = cleaned.split(/\s+/);
+    const pipeIndex = cleaned.indexOf("|");
+    const leftPart = (pipeIndex !== -1 ? cleaned.slice(0, pipeIndex) : cleaned).trim();
+    const caption = pipeIndex !== -1 ? cleaned.slice(pipeIndex + 1).trim() : "";
+
+    const parts = leftPart.split(/\s+/);
     const url = parts[0];
     if (!url.startsWith("http://") && !url.startsWith("https://")) return;
     if (seen.has(url)) return;
     seen.add(url);
 
     const rawTag = (parts[1] || "").toLowerCase();
-    const category = ["people", "places", "fragments"].includes(rawTag) ? rawTag : "uncategorized";
+    const category = ["people", "places", "everyday", "outside"].includes(rawTag)
+      ? rawTag
+      : "uncategorized";
 
-    entries.push({ url, category });
+    entries.push({ url, category, caption });
   });
 
   return entries;
@@ -345,9 +374,10 @@ function shuffleArray(arr) {
   return copy;
 }
 
-// Lightbox (otvara punu rezoluciju fotografije)
+// Lightbox (otvara punu rezoluciju fotografije + opciono mali opis na dnu)
 let lightboxEl = null;
 let lightboxImg = null;
+let lightboxCaption = null;
 
 function createLightbox() {
   if (lightboxEl) return;
@@ -364,10 +394,19 @@ function createLightbox() {
   closeBtn.innerHTML = "&times;";
   closeBtn.addEventListener("click", closeLightbox);
 
+  const stage = document.createElement("div");
+  stage.className = "lightbox-stage";
+  stage.addEventListener("click", (e) => e.stopPropagation());
+
   lightboxImg = document.createElement("img");
   lightboxImg.className = "lightbox-image";
   lightboxImg.alt = "Uvećana fotografija";
-  lightboxImg.addEventListener("click", (e) => e.stopPropagation());
+
+  lightboxCaption = document.createElement("p");
+  lightboxCaption.className = "lightbox-caption";
+
+  stage.appendChild(lightboxImg);
+  stage.appendChild(lightboxCaption);
 
   lightboxEl.addEventListener("click", closeLightbox);
 
@@ -378,13 +417,23 @@ function createLightbox() {
   });
 
   lightboxEl.appendChild(closeBtn);
-  lightboxEl.appendChild(lightboxImg);
+  lightboxEl.appendChild(stage);
   document.body.appendChild(lightboxEl);
 }
 
-function openLightbox(originalUrl) {
+function openLightbox(originalUrl, captionText = "") {
   createLightbox();
   lightboxImg.src = getFullUrl(originalUrl);
+
+  const cleanCaption = typeof captionText === "string" ? captionText.trim() : "";
+  if (cleanCaption) {
+    lightboxCaption.textContent = cleanCaption;
+    lightboxCaption.style.display = "block";
+  } else {
+    lightboxCaption.textContent = "";
+    lightboxCaption.style.display = "none";
+  }
+
   lightboxEl.classList.add("is-open");
   lightboxEl.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -727,11 +776,11 @@ function renderMosaicGridInto(targetEl, items) {
 
       const img = document.createElement("img");
       img.src = getThumbUrl(entry.url, settings.thumbWidth);
-      img.alt = "Fotografija";
+      img.alt = entry.caption || "Photograph";
       img.loading = "lazy";
       img.decoding = "async";
 
-      figure.addEventListener("click", () => openLightbox(entry.url));
+      figure.addEventListener("click", () => openLightbox(entry.url, entry.caption || ""));
       figure.appendChild(img);
       rowEl.appendChild(figure);
     });
@@ -796,7 +845,11 @@ function applyCategoryFilter(container) {
       : currentSectionEntries.filter((entry) => entry.category === currentCategory);
 
   currentOrderedItems = filteredEntries
-    .map((entry) => ratioCache.get(entry.url))
+    .map((entry) => {
+      const cached = ratioCache.get(entry.url);
+      if (!cached) return null;
+      return { ...cached, caption: entry.caption || "" };
+    })
     .filter(Boolean);
 
   renderMosaic(container, currentOrderedItems);
@@ -818,7 +871,7 @@ function renderHome(container) {
 
   const trigger = document.getElementById("home-hero-trigger");
   if (trigger) {
-    trigger.addEventListener("click", () => openLightbox(SITE_CONFIG.homePhoto));
+    trigger.addEventListener("click", () => openLightbox(SITE_CONFIG.homePhoto, ""));
   }
 }
 
@@ -905,7 +958,7 @@ function renderProjectDetail(container, project) {
 
   const mainTrigger = document.getElementById("project-detail-main-trigger");
   if (mainTrigger && project.mainImage) {
-    mainTrigger.addEventListener("click", () => openLightbox(project.mainImage));
+    mainTrigger.addEventListener("click", () => openLightbox(project.mainImage, ""));
   }
 
   const mosaicTarget = document.getElementById("project-detail-mosaic");
@@ -1022,8 +1075,17 @@ function loadDimensionsAndRender(container, entries) {
   let loadedCount = 0;
 
   const maybeRenderProgress = () => {
-    const readyItems = shuffledEntries
-      .map((entry) => ratioCache.get(entry.url))
+    const filteredEntries =
+      currentCategory === "all"
+        ? shuffledEntries
+        : shuffledEntries.filter((entry) => entry.category === currentCategory);
+
+    const readyItems = filteredEntries
+      .map((entry) => {
+        const cached = ratioCache.get(entry.url);
+        if (!cached) return null;
+        return { ...cached, caption: entry.caption || "" };
+      })
       .filter(Boolean);
 
     if (!readyItems.length) return;
