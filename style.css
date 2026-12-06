@@ -439,6 +439,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
   cursor: zoom-in;
+  pointer-events: auto;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   backface-visibility: hidden;
@@ -456,6 +457,7 @@ body {
   height: auto;
   max-width: 100%;
   object-fit: contain;
+  pointer-events: auto;
 }
 
 .stage-empty {
